@@ -1,0 +1,120 @@
+/* ─── CSS Custom Properties ─────────────────────────────── */
+:root {
+    --bg:           #f0f4ff;
+    --card-bg:      #ffffff;
+    --card-border:  #c5d3f0;
+    --card-shadow:  rgba(100, 120, 200, 0.18);
+    --accent:       #c0392b;
+    --muted:        #666;
+    --sub:          #555;
+    --toggle-bg:    #dce8ff;
+    --toggle-hover: #bfcfff;
+    --toggle-color: #1a3a70;
+}
+
+body.dark-mode {
+    --bg:           #1a1a2e;
+    --card-bg:      #16213e;
+    --card-border:  #0f3460;
+    --card-shadow:  rgba(0, 0, 0, 0.4);
+    --accent:       #e94560;
+    --muted:        #888;
+    --sub:          #aaa;
+    --toggle-bg:    #0f3460;
+    --toggle-hover: #1a3a70;
+    --toggle-color: #e0e0ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.4s ease;
+}
+
+.card {
+    width: 520px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 36px 40px 48px;
+    text-align: center;
+    box-shadow: 0 8px 32px var(--card-shadow);
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+#theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 28px auto;
+    background: var(--toggle-bg);
+    color: var(--toggle-color);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+#theme-toggle:hover {
+    background: var(--toggle-hover);
+    transform: scale(1.1);
+}
+
+#theme-toggle i {
+    display: inline-block;
+    transition: opacity 0.2s ease;
+}
+
+#greeting {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+    transition: color 0.4s ease;
+}
+
+.time-display {
+    font-family: 'Orbitron', monospace;
+    font-size: 3.8rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-bottom: 8px;
+    transition: color 0.4s ease;
+}
+
+.sep {
+    margin-bottom: 6px;
+    opacity: 0.6;
+}
+
+#ampm {
+    font-size: 1.4rem;
+    align-self: flex-end;
+    margin-bottom: 10px;
+    margin-left: 6px;
+}
+
+#date {
+    font-size: 0.95rem;
+    color: var(--sub);
+    letter-spacing: 0.04em;
+    transition: color 0.4s ease;
+}
